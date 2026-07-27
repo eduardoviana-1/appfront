@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AppCar - MER Visual & User Stories</title>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0f0f14;
+      --bg-secondary: #16161d;
+      --bg-card: #1c1c26;
+      --bg-card-hover: #22222e;
+      --accent-blue: #5b8def;
+      --accent-purple: #8b5cf6;
+      --accent-green: #34d399;
+      --accent-yellow: #fbbf24;
+      --accent-red: #f87171;
+      --accent-cyan: #22d3ee;
+      --accent-orange: #fb923c;
+      --accent-pink: #f472b6;
+      --text-primary: #e8e8ed;
+      --text-secondary: #9ca3af;
+      --text-muted: #6b7280;
+      --border: #2a2a38;
+      --gradient-blue: linear-gradient(135deg, #5b8def, #8b5cf6);
+      --gradient-green: linear-gradient(135deg, #34d399, #22d3ee);
+      --gradient-red: linear-gradient(135deg, #f87171, #fb923c);
+      --gradient-yellow: linear-gradient(135deg, #fbbf24, #fb923c);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ========== HEADER ========== */
+    .hero {
+      text-align: center;
+      padding: 60px 20px 40px;
+      background: linear-gradient(180deg, #1a1a2e 0%, var(--bg-primary) 100%);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 20px;
+      background: rgba(91, 141, 239, 0.15);
+      color: var(--accent-blue);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: 42px;
+      font-weight: 900;
+      background: var(--gradient-blue);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+    .hero p {
+      font-size: 16px;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* ========== CONTAINER ========== */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ========== SECTION ========== */
+    .section {
+      padding: 50px 0;
+    }
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 30px;
+    }
+    .section-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+    .section-icon.blue { background: rgba(91, 141, 239, 0.15); }
+    .section-icon.green { background: rgba(52, 211, 153, 0.15); }
+    .section-icon.red { background: rgba(248, 113, 113, 0.15); }
+    .section-icon.purple { background: rgba(139, 92, 246, 0.15); }
+    .section-icon.yellow { background: rgba(251, 191, 36, 0.15); }
+    .section-title {
+      font-size: 28px;
+      font-weight: 800;
+    }
+    .section-subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    /* ========== DIAGRAM CONTAINER ========== */
+    .diagram-wrapper {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 40px 20px;
+      overflow-x: auto;
+      margin-bottom: 30px;
+    }
+    .diagram-wrapper .mermaid {
+      display: flex;
+      justify-content: center;
+    }
+    .diagram-wrapper .mermaid svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* ========== USER STORY CARDS ========== */
+    .stories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 20px;
+    }
+    .story-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .story-card:hover {
+      background: var(--bg-card-hover);
+      border-color: rgba(91, 141, 239, 0.3);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+    }
+    .story-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+    }
+    .story-card.motorista::before { background: var(--gradient-blue); }
+    .story-card.passageiro::before { background: var(--gradient-green); }
+    .story-card.seguranca::before { background: var(--gradient-red); }
+
+    .story-id {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+    }
+    .story-id.motorista { background: rgba(91, 141, 239, 0.15); color: var(--accent-blue); }
+    .story-id.passageiro { background: rgba(52, 211, 153, 0.15); color: var(--accent-green); }
+    .story-id.seguranca { background: rgba(248, 113, 113, 0.15); color: var(--accent-red); }
+
+    .story-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      line-height: 1.4;
+    }
+
+    .story-field {
+      margin-bottom: 10px;
+    }
+    .story-field-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .story-field-value {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* ========== ENTITY TABLE ========== */
+    .entities-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .entity-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+    .entity-card:hover {
+      border-color: rgba(139, 92, 246, 0.4);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+    }
+    .entity-header {
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .entity-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      background: rgba(139, 92, 246, 0.15);
+    }
+    .entity-name {
+      font-size: 16px;
+      font-weight: 700;
+      font-family: 'Courier New', monospace;
+      color: var(--accent-purple);
+    }
+    .entity-body {
+      padding: 0;
+    }
+    .attr-row {
+      display: flex;
+      align-items: center;
+      padding: 8px 20px;
+      border-bottom: 1px solid rgba(42, 42, 56, 0.5);
+      font-size: 13px;
+      gap: 10px;
+    }
+    .attr-row:last-child { border-bottom: none; }
+    .attr-row:hover { background: rgba(255, 255, 255, 0.02); }
+    .attr-name {
+      font-family: 'Courier New', monospace;
+      color: var(--text-primary);
+      font-weight: 600;
+      min-width: 160px;
+    }
+    .attr-type {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .attr-type.pk { background: rgba(251, 191, 36, 0.15); color: var(--accent-yellow); }
+    .attr-type.uk { background: rgba(248, 113, 113, 0.15); color: var(--accent-red); }
+    .attr-type.fk { background: rgba(91, 141, 239, 0.15); color: var(--accent-blue); }
+    .attr-type.enum { background: rgba(139, 92, 246, 0.15); color: var(--accent-purple); }
+    .attr-type.str { background: rgba(52, 211, 153, 0.08); color: var(--accent-green); }
+    .attr-type.num { background: rgba(34, 211, 238, 0.1); color: var(--accent-cyan); }
+    .attr-type.bool { background: rgba(251, 146, 60, 0.12); color: var(--accent-orange); }
+    .attr-type.ts { background: rgba(244, 114, 182, 0.1); color: var(--accent-pink); }
+
+    .attr-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      flex: 1;
+    }
+
+    /* ========== DIVIDER ========== */
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 10px 0;
+    }
+
+    /* ========== FOOTER ========== */
+    .footer {
+      text-align: center;
+      padding: 40px 20px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+    .footer strong { color: var(--accent-blue); }
+  </style>
+</head>
+<body>
+
+  <!-- ========== HERO ========== -->
+  <header class="hero">
+    <div class="hero-badge">FLUXO CONSULTORIA • UFRJ</div>
+    <h1>🚗 AppCar — Caronas UFRJ</h1>
+    <p>Análise de Requisitos Visual: MER, Entidades, Jornadas e User Stories</p>
+  </header>
+
+  <div class="container">
+
+    <!-- ============================================================= -->
+    <!--  SEÇÃO 1 — DIAGRAMA MER VISUAL                                -->
+    <!-- ============================================================= -->
+    <section class="section">
+      <div class="section-header">
+        <div class="section-icon blue">🗺️</div>
+        <div>
+          <div class="section-title">Diagrama MER (Entidade-Relacionamento)</div>
+          <div class="section-subtitle">Visualização das entidades, chaves e relacionamentos do banco de dados</div>
+        </div>
+      </div>
+
+      <div class="diagram-wrapper">
+        <div class="mermaid">
+erDiagram
+    USUARIO ||--o{ VEICULO : "cadastra 1:N"
+    USUARIO }o--|| PONTO_EMBARQUE : "local habitual N:1"
+    USUARIO ||--o{ CARONA : "oferece 1:N"
+    USUARIO ||--o{ RESERVA : "solicita 1:N"
+    USUARIO ||--o{ MENSAGEM : "envia 1:N"
+    USUARIO ||--o{ DENUNCIA : "reporta 1:N"
+    USUARIO ||--o{ AVALIACAO : "avalia 1:N"
+
+    PONTO_EMBARQUE ||--o{ CARONA : "origem-destino 1:N"
+    PONTO_EMBARQUE ||--o{ RESERVA : "desembarque 0:N"
+
+    VEICULO ||--o{ CARONA : "usado em 1:N"
+
+    CARONA ||--o{ RESERVA : "recebe 1:N"
+    CARONA ||--o{ MENSAGEM : "chat 1:N"
+    CARONA ||--o{ DENUNCIA : "gera 0:N"
+    CARONA ||--o{ AVALIACAO : "gera 1:N"
+
+    USUARIO {
+        uuid id PK
+        string nome
+        string cpf UK
+        string email UK
+        string telefone
+        string chave_pix
+        uuid ponto_padrao_id FK
+        boolean is_verified
+        boolean is_banned
+    }
+
+    VEICULO {
+        uuid id PK
+        uuid usuario_id FK
+        string modelo
+        string cor
+        string placa
+        int vagas_maximas
+    }
+
+    PONTO_EMBARQUE {
+        uuid id PK
+        string nome
+        string bairro
+        string referencia
+        float latitude
+        float longitude
+    }
+
+    CARONA {
+        uuid id PK
+        uuid motorista_id FK
+        uuid veiculo_id FK
+        uuid origem_id FK
+        uuid destino_id FK
+        text rota_polyline
+        enum tipo
+        datetime data_hora_saida
+        int vagas_totais
+        decimal valor_contribuicao
+        enum status
+    }
+
+    RESERVA {
+        uuid id PK
+        uuid carona_id FK
+        uuid passageiro_id FK
+        uuid desembarque_id FK
+        int tempo_estimado_min
+        enum status
+        boolean pago
+    }
+
+    MENSAGEM {
+        uuid id PK
+        uuid carona_id FK
+        uuid remetente_id FK
+        text conteudo
+        datetime created_at
+    }
+
+    DENUNCIA {
+        uuid id PK
+        uuid denunciante_id FK
+        uuid denunciado_id FK
+        uuid carona_id FK
+        enum categoria
+        enum status
+    }
+
+    AVALIACAO {
+        uuid id PK
+        uuid carona_id FK
+        uuid avaliador_id FK
+        uuid avaliado_id FK
+        int nota
+    }
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ============================================================= -->
+    <!--  SEÇÃO 2 — FLUXOGRAMA DAS JORNADAS                            -->
+    <!-- ============================================================= -->
+    <section class="section">
+      <div class="section-header">
+        <div class="section-icon green">🚦</div>
+        <div>
+          <div class="section-title">Fluxogramas de Jornada</div>
+          <div class="section-subtitle">Passo a passo visual do Motorista e do Passageiro dentro do app</div>
+        </div>
+      </div>
+
+      <div class="diagram-wrapper">
+        <div class="mermaid">
+flowchart LR
+    subgraph MOT["🚗 MOTORISTA"]
+        direction TB
+        M1["📱 Abre o AppCar"] --> M2["🚘 Oferece Carona\n(Smart Default: CT)"]
+        M2 --> M3["🗺️ API Gera Rota\n(Polyline no Mapa)"]
+        M3 --> M4["📢 Carona no Feed"]
+        M4 --> M5["👥 Passageiros Reservam\n+ Chat Ativado"]
+        M5 --> M6["💰 Confirma PIX\n& Realiza Viagem"]
+    end
+
+    subgraph PAS["🚶 PASSAGEIRO"]
+        direction TB
+        P1["📱 Abre o AppCar"] --> P2["🔍 Filtra Destino\n(Rio Design Barra)"]
+        P2 --> P3{"📐 Matching Espacial\nPonto a menos de 500m\nda Polilinha?"}
+        P3 -- ✅ Sim --> P4["🗺️ Exibe Carona\n+ Mapa + ETA"]
+        P3 -- ❌ Não --> P5["🚫 Descarta\nCarona Incompatível"]
+        P4 --> P6["⚡ Reserva\nem 1 Clique"]
+        P6 --> P7["💬 Chat\n+ 💳 PIX"]
+    end
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ============================================================= -->
+    <!--  SEÇÃO 3 — ENTIDADES DETALHADAS                               -->
+    <!-- ============================================================= -->
+    <section class="section">
+      <div class="section-header">
+        <div class="section-icon purple">🗄️</div>
+        <div>
+          <div class="section-title">Entidades Detalhadas</div>
+          <div class="section-subtitle">Atributos, tipos e constraints de cada tabela do banco de dados</div>
+        </div>
+      </div>
+
+      <div class="entities-grid">
+        <!-- USUARIO -->
+        <div class="entity-card">
+          <div class="entity-header">
+            <div class="entity-icon">👤</div>
+            <span class="entity-name">USUARIO</span>
+          </div>
+          <div class="entity-body">
+            <div class="attr-row"><span class="attr-name">id</span><span class="attr-type pk">PK</span><span class="attr-desc">UUID</span></div>
+            <div class="attr-row"><span class="attr-name">nome</span><span class="attr-type str">String</span><span class="attr-desc"></span></div>
+            <div class="attr-row"><span class="attr-name">cpf</span><span class="attr-type uk">UNIQUE</span><span class="attr-desc">Unicidade Pessoa Física</span></div>
+            <div class="attr-row"><span class="attr-name">email</span><span class="attr-type uk">UNIQUE</span><span class="attr-desc">@...ufrj.br</span></div>
+            <div class="attr-row"><span class="attr-name">telefone</span><span class="attr-type str">String</span><span class="attr-desc">WhatsApp</span></div>
+            <div class="attr-row"><span class="attr-name">senha_hash</span><span class="attr-type str">String</span><span class="attr-desc">Bcrypt</span></div>
+            <div class="attr-row"><span class="attr-name">foto_url</span><span class="attr-type str">String?</span><span class="attr-desc">Opcional</span></div>
+            <div class="attr-row"><span class="attr-name">chave_pix</span><span class="attr-type str">String?</span><span class="attr-desc">Chave PIX</span></div>
+            <div class="attr-row"><span class="attr-name">tipo_pix</span><span class="attr-type enum">Enum</span><span class="attr-desc">CPF | EMAIL | TEL | ALEAT</span></div>
+            <div class="attr-row"><span class="attr-name">ponto_padrao_id</span><span class="attr-type fk">FK</span><span class="attr-desc">Centro habitual (CT, CCMN...)</span></div>
+            <div class="attr-row"><span class="attr-name">is_verified</span><span class="attr-type bool">Bool</span><span class="attr-desc">E-mail verificado</span></div>
+            <div class="attr-row"><span class="attr-name">is_banned</span><span class="attr-type bool">Bool</span><span class="attr-desc">Bloqueio por CPF</span></div>
+            <div class="attr-row"><span class="attr-name">created_at</span><span class="attr-type ts">Timestamp</span><span class="attr-desc"></span></div>
+          </div>
+        </div>
+
+        <!-- VEICULO -->
+        <div class="entity-card">
+          <div class="entity-header">
+            <div class="entity-icon">🚘</div>
+            <span class="entity-name">VEICULO</span>
+          </div>
+          <div class="entity-body">
+            <div class="attr-row"><span class="attr-name">id</span><span class="attr-type pk">PK</span><span class="attr-desc">UUID</span></div>
+            <div class="attr-row"><span class="attr-name">usuario_id</span><span class="attr-type fk">FK</span><span class="attr-desc">→ USUARIO.id</span></div>
+            <div class="attr-row"><span class="attr-name">modelo</span><span class="attr-type str">String</span><span class="attr-desc">Ex: Onix 1.0</span></div>
+            <div class="attr-row"><span class="attr-name">cor</span><span class="attr-type str">String</span><span class="attr-desc">Ex: Prata</span></div>
+            <div class="attr-row"><span class="attr-name">placa</span><span class="attr-type str">String</span><span class="attr-desc">Placa do veículo</span></div>
+            <div class="attr-row"><span class="attr-name">vagas_maximas</span><span class="attr-type num">Int</span><span class="attr-desc">Ex: 4</span></div>
+          </div>
+        </div>
+
+        <!-- PONTO EMBARQUE -->
+        <div class="entity-card">
+          <div class="entity-header">
+            <div class="entity-icon">📍</div>
+            <span class="entity-name">PONTO_EMBARQUE</span>
+          </div>
+          <div class="entity-body">
+            <div class="attr-row"><span class="attr-name">id</span><span class="attr-type pk">PK</span><span class="attr-desc">UUID</span></div>
+            <div class="attr-row"><span class="attr-name">nome</span><span class="attr-type str">String</span><span class="attr-desc">Ex: Rio Design Barra</span></div>
+            <div class="attr-row"><span class="attr-name">bairro</span><span class="attr-type str">String</span><span class="attr-desc">Ex: Barra da Tijuca</span></div>
+            <div class="attr-row"><span class="attr-name">referencia</span><span class="attr-type str">String?</span><span class="attr-desc">Ex: Em frente ao Parklet</span></div>
+            <div class="attr-row"><span class="attr-name">latitude</span><span class="attr-type num">Float</span><span class="attr-desc">Geocoding espacial</span></div>
+            <div class="attr-row"><span class="attr-name">longitude</span><span class="attr-type num">Float</span><span class="attr-desc">Geocoding espacial</span></div>
+          </div>
+        </div>
+
+        <!-- CARONA -->
+        <div class="entity-card">
+          <div class="entity-header">
+            <div class="entity-icon">🚗</div>
+            <span class="entity-name">CARONA</span>
+          </div>
+          <div class="entity-body">
+            <div class="attr-row"><span class="attr-name">id</span><span class="attr-type pk">PK</span><span class="attr-desc">UUID</span></div>
+            <div class="attr-row"><span class="attr-name">motorista_id</span><span class="attr-type fk">FK</span><span class="attr-desc">→ USUARIO.id</span></div>
+            <div class="attr-row"><span class="attr-name">veiculo_id</span><span class="attr-type fk">FK</span><span class="attr-desc">→ VEICULO.id</span></div>
+            <div class="attr-row"><span class="attr-name">origem_id</span><span class="attr-type fk">FK</span><span class="attr-desc">→ PONTO_EMBARQUE.id</span></div>
+            <div class="attr-row"><span class="attr-name">destino_id</span><span class="attr-type fk">FK</span><span class="attr-desc">→ PONTO_EMBARQUE.id</span></div>
+            <div class="attr-row"><span class="attr-name">rota_polyline</span><span class="attr-type str">Text</span><span class="attr-desc">Trajeto codificado (Maps API)</span></div>
+            <div class="attr-row"><span class="attr-name">tipo</span><span class="attr-type enum">Enum</span><span class="attr-desc">IDA | VOLTA</span></div>
+            <div class="attr-row"><span class="attr-name">data_hora_saida</span><span class="attr-type ts">DateTime</span><span class="attr-desc">Horário de partida</span></div>
+            <div class="attr-row"><span class="attr-name">vagas_totais</span><span class="attr-type num">Int</span><span class="attr-desc"></span></div>
+            <div class="attr-row"><span class="attr-name">vagas_ocupadas</span><span class="attr-type num">Int</span><span class="attr-desc">Auto-incrementado</span></div>
+            <div class="attr-row"><span class="attr-name">valor_contribuicao</span><span class="attr-type num">Decimal</span><span class="attr-desc">Ex: R$ 8,00</span></div>
+            <div class="attr-row"><span class="attr-name">observacoes</span><span class="attr-type str">Text?</span><span class="attr-desc">Notas do motorista</span></div>
+            <div class="attr-row"><span class="attr-name">status</span><span class="attr-type enum">Enum</span><span class="attr-desc">DISPONIVEL | LOTADA | ...</span></div>
+          </div>
+        </div>
+
+        <!-- RESERVA -->
+        <div class="entity-card">
+          <div class="entity-header">
+            <div class="entity-icon">🎫</div>
+            <span class="entity-name">RESERVA</span>
+          </div>
+          <div class="entity-body">
+            <div class="attr-row"><span class="attr-name">id</span><span class="attr-type pk">PK</span><span class="attr-desc">UUID</span></div>
+            <div class="attr-row"><span class="attr-name">carona_id</span><span class="attr-type fk">FK</span><span class="attr-desc">→ CARONA.id</span></div>
+            <div class="attr-row"><span class="attr-name">passageiro_id</span><span class="attr-type fk">FK</span><span class="attr-desc">→ USUARIO.id</span></div>
+            <div class="attr-row"><span class="attr-name">desembarque_id</span><span class="attr-type fk">FK?</span><span class="attr-desc">→ PONTO_EMBARQUE.id</span></div>
+            <div class="attr-row"><span class="attr-name">tempo_estimado_min</span><span class="attr-type num">Int?</span><span class="attr-desc">ETA personalizado</span></div>
+            <div class="attr-row"><span class="attr-name">status</span><span class="attr-type enum">Enum</span><span class="attr-desc">CONFIRMADA | FILA | CANCELADA</span></div>
+            <div class="attr-row"><span class="attr-name">pago</span><span class="attr-type bool">Bool</span><span class="attr-desc">PIX confirmado</span></div>
+            <div class="attr-row"><span class="attr-name">created_at</span><span class="attr-type ts">Timestamp</span><span class="attr-desc"></span></div>
+          </div>
+        </div>
+
+        <!-- MENSAGEM -->
+        <div class="entity-card">
+          <div class="entity-header">
+            <div class="entity-icon">💬</div>
+            <span class="entity-name">MENSAGEM</span>
+          </div>
+          <div class="entity-body">
+            <div class="attr-row"><span class="attr-name">id</span><span class="attr-type pk">PK</span><span class="attr-desc">UUID</span></div>
+            <div class="attr-row"><span class="attr-name">carona_id</span><span class="attr-type fk">FK</span><span class="attr-desc">→ CARONA.id (Sala)</span></div>
+            <div class="attr-row"><span class="attr-name">remetente_id</span><span class="attr-type fk">FK</span><span class="attr-desc">→ USUARIO.id</span></div>
+            <div class="attr-row"><span class="attr-name">conteudo</span><span class="attr-type str">Text</span><span class="attr-desc">Mensagem (Socket.IO)</span></div>
+            <div class="attr-row"><span class="attr-name">created_at</span><span class="attr-type ts">Timestamp</span><span class="attr-desc"></span></div>
+          </div>
+        </div>
+
+        <!-- DENUNCIA -->
+        <div class="entity-card">
+          <div class="entity-header">
+            <div class="entity-icon">🛡️</div>
+            <span class="entity-name">DENUNCIA</span>
+          </div>
+          <div class="entity-body">
+            <div class="attr-row"><span class="attr-name">id</span><span class="attr-type pk">PK</span><span class="attr-desc">UUID</span></div>
+            <div class="attr-row"><span class="attr-name">denunciante_id</span><span class="attr-type fk">FK</span><span class="attr-desc">→ USUARIO.id</span></div>
+            <div class="attr-row"><span class="attr-name">denunciado_id</span><span class="attr-type fk">FK</span><span class="attr-desc">→ USUARIO.id</span></div>
+            <div class="attr-row"><span class="attr-name">carona_id</span><span class="attr-type fk">FK?</span><span class="attr-desc">→ CARONA.id</span></div>
+            <div class="attr-row"><span class="attr-name">categoria</span><span class="attr-type enum">Enum</span><span class="attr-desc">ASSEDIO | FALTA_PAG | ...</span></div>
+            <div class="attr-row"><span class="attr-name">descricao</span><span class="attr-type str">Text</span><span class="attr-desc">Relato detalhado</span></div>
+            <div class="attr-row"><span class="attr-name">evidencia_url</span><span class="attr-type str">String?</span><span class="attr-desc">Upload de print</span></div>
+            <div class="attr-row"><span class="attr-name">status</span><span class="attr-type enum">Enum</span><span class="attr-desc">PENDENTE | EM_ANALISE | ...</span></div>
+          </div>
+        </div>
+
+        <!-- AVALIACAO -->
+        <div class="entity-card">
+          <div class="entity-header">
+            <div class="entity-icon">⭐</div>
+            <span class="entity-name">AVALIACAO</span>
+          </div>
+          <div class="entity-body">
+            <div class="attr-row"><span class="attr-name">id</span><span class="attr-type pk">PK</span><span class="attr-desc">UUID</span></div>
+            <div class="attr-row"><span class="attr-name">carona_id</span><span class="attr-type fk">FK</span><span class="attr-desc">→ CARONA.id</span></div>
+            <div class="attr-row"><span class="attr-name">avaliador_id</span><span class="attr-type fk">FK</span><span class="attr-desc">→ USUARIO.id</span></div>
+            <div class="attr-row"><span class="attr-name">avaliado_id</span><span class="attr-type fk">FK</span><span class="attr-desc">→ USUARIO.id</span></div>
+            <div class="attr-row"><span class="attr-name">nota</span><span class="attr-type num">Int</span><span class="attr-desc">1 a 5 ⭐</span></div>
+            <div class="attr-row"><span class="attr-name">comentario</span><span class="attr-type str">Text?</span><span class="attr-desc">Opcional</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ============================================================= -->
+    <!--  SEÇÃO 4 — USER STORIES VISUAIS                               -->
+    <!-- ============================================================= -->
+    <section class="section">
+      <div class="section-header">
+        <div class="section-icon yellow">📋</div>
+        <div>
+          <div class="section-title">User Stories</div>
+          <div class="section-subtitle">Histórias de usuário organizadas por módulo funcional</div>
+        </div>
+      </div>
+
+      <div class="stories-grid">
+
+        <!-- US01 -->
+        <div class="story-card motorista">
+          <span class="story-id motorista">US01 • MOTORISTA</span>
+          <div class="story-title">Cadastro de Perfil e Veículo com Centro Habitual</div>
+          <div class="story-field">
+            <div class="story-field-label">Como</div>
+            <div class="story-field-value">Motorista da UFRJ</div>
+          </div>
+          <div class="story-field">
+            <div class="story-field-label">Quero</div>
+            <div class="story-field-value">Cadastrar CPF, e-mail UFRJ, WhatsApp, chave PIX, meu Centro Habitual no Fundão (CT, CCMN, CCS) e dados do meu veículo.</div>
+          </div>
+          <div class="story-field">
+            <div class="story-field-label">Para que</div>
+            <div class="story-field-value">Ter conta validada e preenchimento rápido de ofertas de carona (Smart Defaults).</div>
+          </div>
+        </div>
+
+        <!-- US02 -->
+        <div class="story-card motorista">
+          <span class="story-id motorista">US02 • MOTORISTA</span>
+          <div class="story-title">Publicação de Carona com Rota em Mapa Interativo</div>
+          <div class="story-field">
+            <div class="story-field-label">Como</div>
+            <div class="story-field-value">Motorista</div>
+          </div>
+          <div class="story-field">
+            <div class="story-field-label">Quero</div>
+            <div class="story-field-value">Definir meu destino final. O app gera a Polyline (rota exata) no mapa interativo e disponibiliza as vagas.</div>
+          </div>
+          <div class="story-field">
+            <div class="story-field-label">Para que</div>
+            <div class="story-field-value">Permitir o matching espacial exato com passageiros no caminho e exibir meu trajeto visualmente.</div>
+          </div>
+        </div>
+
+        <!-- US03 -->
+        <div class="story-card motorista">
+          <span class="story-id motorista">US03 • MOTORISTA</span>
+          <div class="story-title">Gestão Automática de Vagas e Fila de Espera</div>
+          <div class="story-field">
+            <div class="story-field-label">Como</div>
+            <div class="story-field-value">Motorista</div>
+          </div>
+          <div class="story-field">
+            <div class="story-field-label">Quero</div>
+            <div class="story-field-value">Que o app feche as vagas automaticamente e aloque o próximo da fila se alguém cancelar.</div>
+          </div>
+          <div class="story-field">
+            <div class="story-field-label">Para que</div>
+            <div class="story-field-value">Zero gerenciamento manual e zero prejuízo financeiro com cancelamentos de última hora.</div>
+          </div>
+        </div>
+
+        <!-- US04 -->
+        <div class="story-card motorista">
+          <span class="story-id motorista">US04 • MOTORISTA</span>
+          <div class="story-title">Confirmação de Contribuição / PIX</div>
+          <div class="story-field">
+            <div class="story-field-label">Como</div>
+            <div class="story-field-value">Motorista</div>
+          </div>
+          <div class="story-field">
+            <div class="story-field-label">Quero</div>
+            <div class="story-field-value">Ver a lista de passageiros confirmados com status de pagamento e marcar "PIX Recebido".</div>
+          </div>
+          <div class="story-field">
+            <div class="story-field-label">Para que</div>
+            <div class="story-field-value">Controle financeiro do rateio de gasolina sem conferir extratos durante a viagem.</div>
+          </div>
+        </div>
+
+        <!-- US05 -->
+        <div class="story-card passageiro">
+          <span class="story-id passageiro">US05 • PASSAGEIRO</span>
+          <div class="story-title">Autenticação Institucional & Unicidade por CPF</div>
+          <div class="story-field">
+            <div class="story-field-label">Como</div>
+            <div class="story-field-value">Estudante / Servidor da UFRJ</div>
+          </div>
+          <div class="story-field">
+            <div class="story-field-label">Quero</div>
+            <div class="story-field-value">Criar conta vinculada ao meu CPF único e e-mail @...ufrj.br.</div>
+          </div>
+          <div class="story-field">
+            <div class="story-field-label">Para que</div>
+            <div class="story-field-value">Ambiente 100% verificado, sem contas duplicadas e sem fakes.</div>
+          </div>
+        </div>
+
+        <!-- US06 -->
+        <div class="story-card passageiro">
+          <span class="story-id passageiro">US06 • PASSAGEIRO</span>
+          <div class="story-title">Busca por Matching Espacial (Ponto-até-Polilinha)</div>
+          <div class="story-field">
+            <div class="story-field-label">Como</div>
+            <div class="story-field-value">Passageiro</div>
+          </div>
+          <div class="story-field">
+            <div class="story-field-label">Quero</div>
+            <div class="story-field-value">Pesquisar meu ponto de desembarque. O backend calcula geometricamente se ele está na polilinha (rota) do motorista.</div>
+          </div>
+          <div class="story-field">
+            <div class="story-field-label">Para que</div>
+            <div class="story-field-value">Ver apenas caronas que realmente passam pela minha porta — de qualquer bairro do RJ/Niterói.</div>
+          </div>
+        </div>
+
+        <!-- US07 -->
+        <div class="story-card passageiro">
+          <span class="story-id passageiro">US07 • PASSAGEIRO</span>
+          <div class="story-title">Rota no Mapa & ETA Personalizado</div>
+          <div class="story-field">
+            <div class="story-field-label">Como</div>
+            <div class="story-field-value">Passageiro</div>
+          </div>
+          <div class="story-field">
+            <div class="story-field-label">Quero</div>
+            <div class="story-field-value">Ver no mapa a linha do trajeto do motorista e o tempo estimado (ETA) exato até a minha parada.</div>
+          </div>
+          <div class="story-field">
+            <div class="story-field-label">Para que</div>
+            <div class="story-field-value">Saber a duração exata da minha viagem antes de reservar.</div>
+          </div>
+        </div>
+
+        <!-- US08 -->
+        <div class="story-card passageiro">
+          <span class="story-id passageiro">US08 • PASSAGEIRO</span>
+          <div class="story-title">Pagamento Facilitado via PIX</div>
+          <div class="story-field">
+            <div class="story-field-label">Como</div>
+            <div class="story-field-value">Passageiro</div>
+          </div>
+          <div class="story-field">
+            <div class="story-field-label">Quero</div>
+            <div class="story-field-value">Ver "PIX Copia e Cola" e QR Code do motorista direto na tela de reserva confirmada.</div>
+          </div>
+          <div class="story-field">
+            <div class="story-field-label">Para que</div>
+            <div class="story-field-value">Pagar a contribuição em segundos, sem precisar pedir dados por mensagem.</div>
+          </div>
+        </div>
+
+        <!-- US09 -->
+        <div class="story-card passageiro">
+          <span class="story-id passageiro">US09 • PASSAGEIRO</span>
+          <div class="story-title">Cancelamento Responsável e Notificações</div>
+          <div class="story-field">
+            <div class="story-field-label">Como</div>
+            <div class="story-field-value">Passageiro</div>
+          </div>
+          <div class="story-field">
+            <div class="story-field-label">Quero</div>
+            <div class="story-field-value">Cancelar minha vaga com antecedência e receber alertas de mudanças ou cancelamentos do motorista.</div>
+          </div>
+          <div class="story-field">
+            <div class="story-field-label">Para que</div>
+            <div class="story-field-value">Poder me reorganizar sem depender de mensagens no grupo.</div>
+          </div>
+        </div>
+
+        <!-- US10 -->
+        <div class="story-card seguranca">
+          <span class="story-id seguranca">US10 • COMUNICAÇÃO</span>
+          <div class="story-title">Chat em Tempo Real por Carona (Socket.IO)</div>
+          <div class="story-field">
+            <div class="story-field-label">Como</div>
+            <div class="story-field-value">Motorista ou Passageiro confirmado</div>
+          </div>
+          <div class="story-field">
+            <div class="story-field-label">Quero</div>
+            <div class="story-field-value">Chat exclusivo da carona com entrega instantânea de mensagens e avisos de digitação.</div>
+          </div>
+          <div class="story-field">
+            <div class="story-field-label">Para que</div>
+            <div class="story-field-value">Alinhar pontos de embarque sem WhatsApp/Telegram.</div>
+          </div>
+        </div>
+
+        <!-- US11 -->
+        <div class="story-card seguranca">
+          <span class="story-id seguranca">US11 • SEGURANÇA</span>
+          <div class="story-title">Sistema Rígido de Denúncias e Moderação</div>
+          <div class="story-field">
+            <div class="story-field-label">Como</div>
+            <div class="story-field-value">Qualquer Usuário</div>
+          </div>
+          <div class="story-field">
+            <div class="story-field-label">Quero</div>
+            <div class="story-field-value">Denunciar assédio, não-pagamento, agressão ou direção perigosa com upload de evidências.</div>
+          </div>
+          <div class="story-field">
+            <div class="story-field-label">Para que</div>
+            <div class="story-field-value">Banimento definitivo por CPF (is_banned = true) impedindo qualquer novo cadastro.</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <strong>AppCar</strong> — Powered by Fluxo Consultoria • UFRJ — Análise de Requisitos v1.0
+  </footer>
+
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: 'dark',
+      themeVariables: {
+        primaryColor: '#2a2a38',
+        primaryTextColor: '#e8e8ed',
+        primaryBorderColor: '#5b8def',
+        lineColor: '#5b8def',
+        secondaryColor: '#1c1c26',
+        tertiaryColor: '#16161d',
+        fontSize: '14px',
+      },
+      flowchart: {
+        useMaxWidth: true,
+        htmlLabels: true,
+        curve: 'basis',
+      },
+      er: {
+        useMaxWidth: true,
+        fontSize: 13,
+      }
+    });
+  </script>
+
+</body>
+</html>
